@@ -232,6 +232,13 @@ macro_rules! impl_vector {
                 $(self.$field < other)||+
             }
 
+            /// Returns Mask of which are == or not
+            pub fn eq(self, other: Self) -> $VectorN<S>
+                where S: BaseFloat + Signed
+            {
+                $VectorN { $($field: if self.$field == other.$field { S::from(1.0).unwrap() } else { S::from(-1.0).unwrap() } ),+ }
+            }
+
             /// Returns Mask of which are >= or not
             pub fn ge(self, other: Self) -> $VectorN<S>
                 where S: BaseFloat + Signed
