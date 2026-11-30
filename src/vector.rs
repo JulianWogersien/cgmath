@@ -234,9 +234,9 @@ macro_rules! impl_vector {
 
             /// Returns Mask of which are == or not
             pub fn eq(self, other: Self) -> $VectorN<S>
-                where S: BaseFloat + Signed
+                where S: PartialEq + Signed + One
             {
-                $VectorN { $($field: if self.$field == other.$field { S::from(1.0).unwrap() } else { S::from(-1.0).unwrap() } ),+ }
+                $VectorN { $($field: if self.$field == other.$field { S::one() } else { -S::one() } ),+ }
             }
 
             /// Returns Mask of which are >= or not
@@ -298,9 +298,9 @@ macro_rules! impl_vector {
             /// Selects the Fields of either if true or if false based on the mask vector given
             /// The Mask Vector Should have either 1.0 for true or -1.0 for false
             pub fn select(mask: $VectorN<S>, if_true: $VectorN<S>, if_false: $VectorN<S>) -> $VectorN<S>
-                where S: BaseFloat
+                where S: PartialEq + One
             {
-                $VectorN { $($field: if mask.$field == S::from(1.0).unwrap() { if_true.$field } else { if_false.$field } ),+ }
+                $VectorN { $($field: if mask.$field == S::one() { if_true.$field } else { if_false.$field } ),+ }
             }
 
             /// Computs max(self.x, self.y, .....)
